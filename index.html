@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ageless AI vs EntityMed — Competitive Battle Card</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --charcoal: #1A1A1A;
+    --dark: #111111;
+    --mid: #2A2A2A;
+    --border: #333333;
+    --text: #E8E8E8;
+    --text-muted: #999999;
+    --green: #34C759;
+    --green-bg: rgba(52, 199, 89, 0.08);
+    --red: #FF453A;
+    --red-bg: rgba(255, 69, 58, 0.06);
+    --blue: #2B6FA8;
+    --blue-bg: rgba(43, 111, 168, 0.10);
+    --orange: #D94F2B;
+    --yellow: #F5B800;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 32px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+  .header-badge {
+    display: inline-block;
+    background: var(--blue-bg);
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(43, 111, 168, 0.25);
+    margin-bottom: 20px;
+  }
+  .header h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .header h1 span { color: var(--orange); }
+  .header p {
+    color: var(--text-muted);
+    font-size: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .header-meta {
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+
+  /* SECTION HEADERS */
+  .section {
+    margin-bottom: 48px;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-label.green { color: var(--green); border-color: var(--green); }
+  .section-label.red { color: var(--red); border-color: var(--red); }
+  .section-label.blue { color: var(--blue); border-color: var(--blue); }
+  .section-label.orange { color: var(--orange); border-color: var(--orange); }
+  .section-label.yellow { color: var(--yellow); border-color: var(--yellow); }
+
+  /* COMPETITOR SNAPSHOT */
+  .snapshot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .snapshot-item {
+    background: var(--mid);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .snapshot-item .label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .snapshot-item .value {
+    font-size: 15px;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  /* COMPARISON TABLE */
+  .comp-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .comp-table thead th {
+    background: var(--mid);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 14px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .comp-table thead th:first-child { color: var(--text-muted); width: 34%; }
+  .comp-table thead th:nth-child(2) { color: var(--green); }
+  .comp-table thead th:nth-child(3) { color: var(--red); }
+  .comp-table tbody td {
+    padding: 14px 20px;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: top;
+  }
+  .comp-table tbody td:first-child {
+    font-weight: 600;
+    color: #ccc;
+    font-size: 13px;
+  }
+  .comp-table tbody tr:last-child td { border-bottom: none; }
+  .comp-table .win { background: var(--green-bg); }
+  .comp-table .lose { background: var(--red-bg); }
+  .check { color: var(--green); font-weight: 700; }
+  .x { color: var(--red); font-weight: 700; }
+
+  /* CARDS */
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .card {
+    background: var(--mid);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+  }
+  .card.full { grid-column: 1 / -1; }
+  .card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .card p, .card li {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+  .card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .card ul li {
+    padding: 5px 0 5px 20px;
+    position: relative;
+  }
+  .card ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+  .card.green-card ul li::before { background: var(--green); }
+  .card.red-card ul li::before { background: var(--red); }
+  .card.orange-card ul li::before { background: var(--orange); }
+  .card.blue-card ul li::before { background: var(--blue); }
+
+  /* OBJECTION BLOCK */
+  .objection {
+    background: var(--mid);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 16px;
+    border-left: 3px solid var(--orange);
+  }
+  .objection .q {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--orange);
+    margin-bottom: 8px;
+  }
+  .objection .a {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* QUOTE BLOCK */
+  .quote-block {
+    background: var(--mid);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 16px;
+    border-left: 3px solid var(--yellow);
+  }
+  .quote-block .source {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--yellow);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .quote-block .text {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-style: italic;
+    line-height: 1.7;
+  }
+
+  /* KILLSHOT */
+  .killshot {
+    background: linear-gradient(135deg, rgba(43,111,168,0.15), rgba(217,79,43,0.10));
+    border: 1px solid rgba(43,111,168,0.3);
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+  }
+  .killshot h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .killshot p {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 48px 0;
+  }
+
+  @media (max-width: 700px) {
+    .snapshot-grid, .card-grid { grid-template-columns: 1fr; }
+    .comp-table { font-size: 13px; }
+    .header h1 { font-size: 28px; }
+    .container { padding: 24px 16px; }
+  }
+
+  @media print {
+    body { background: #fff; color: #111; }
+    .header-badge { border-color: #2B6FA8; }
+    .snapshot-item, .card, .objection, .quote-block { background: #f5f5f5; border-color: #ddd; }
+    .comp-table thead th { background: #f0f0f0; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-badge">Internal Sales Document</div>
+    <h1>Ageless AI <span>vs</span> EntityMed</h1>
+    <p>Competitive battle card for the RepeatMD sales team. Know their product, know their gaps, and close with confidence.</p>
+    <div class="header-meta">Last Updated: April 14, 2026 &nbsp;|&nbsp; Confidential &nbsp;|&nbsp; RepeatMD</div>
+  </div>
+
+  <!-- COMPETITOR SNAPSHOT -->
+  <div class="section">
+    <div class="section-label red">Competitor Snapshot: EntityMed</div>
+    <div class="snapshot-grid">
+      <div class="snapshot-item">
+        <div class="label">Founded</div>
+        <div class="value">2021 — Herzliya, Israel</div>
+      </div>
+      <div class="snapshot-item">
+        <div class="label">Team Size</div>
+        <div class="value">~15 employees</div>
+      </div>
+      <div class="snapshot-item">
+        <div class="label">Funding</div>
+        <div class="value">$2.3M Seed (Mangrove Capital, T-Syte)</div>
+      </div>
+      <div class="snapshot-item">
+        <div class="label">Pricing</div>
+        <div class="value">Starts at $499/mo (opaque tiers, "contact us")</div>
+      </div>
+      <div class="snapshot-item">
+        <div class="label">CEO</div>
+        <div class="value">Lior Yadin</div>
+      </div>
+      <div class="snapshot-item">
+        <div class="label">Social Proof</div>
+        <div class="value">1 case study (Allegro MedSpa), 0 Facebook reviews, ~1,589 IG followers</div>
+      </div>
+      <div class="snapshot-item">
+        <div class="label">Core Product</div>
+        <div class="value">White-labeled AI facial simulator + built-in CRM + Google Ads integration</div>
+      </div>
+      <div class="snapshot-item">
+        <div class="label">Key Integrations</div>
+        <div class="value">HubSpot, GoHighLevel, Aesthetix CRM, Symplast, Klaviyo, Leadloop</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURE COMPARISON -->
+  <div class="section">
+    <div class="section-label blue">Feature-by-Feature Comparison</div>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Capability</th>
+          <th>Ageless AI (RepeatMD)</th>
+          <th>EntityMed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>AI Visualization</td>
+          <td class="win">Photorealistic face + body previews across dozens of treatment types</td>
+          <td>Face (injectables/toxins) + breast (added later). Limited treatment scope.</td>
+        </tr>
+        <tr>
+          <td>Treatment Coverage</td>
+          <td class="win">Injectables, skin, PDO threads, hair restoration, GLP-1, hormones, peptides, body recomp. Dental + surgical coming 2026.</td>
+          <td>Lip, cheek, undereye, nasolabial, marionette, forehead toxins, brow lift, breast aug, weight loss. Facial-first only.</td>
+        </tr>
+        <tr>
+          <td>Lead Scoring</td>
+          <td class="win"><span class="check">&#10003;</span> 1-to-5 star scoring with income estimation, treatment interest, and engagement data. Staff knows who to call first.</td>
+          <td><span class="x">&#10007;</span> No lead scoring. All leads treated equally. Staff sorts manually.</td>
+        </tr>
+        <tr>
+          <td>Lead Enrichment</td>
+          <td class="win"><span class="check">&#10003;</span> Pre-visualization intake captures demographics, concerns, treatment goals, past experience, and budget. Leads arrive pre-educated.</td>
+          <td><span class="x">&#10007;</span> Captures name, email, treatment area, location, consultation preference. No budget or intent qualification.</td>
+        </tr>
+        <tr>
+          <td>AI Outreach / Nurture</td>
+          <td class="win"><span class="check">&#10003;</span> High-scoring leads fast-tracked. Lower-scoring leads nurtured automatically. No lead goes cold.</td>
+          <td>Recently added SMS nurturing. Previously had no automated follow-up.</td>
+        </tr>
+        <tr>
+          <td>Beauty Score</td>
+          <td class="win"><span class="check">&#10003;</span> Proprietary. Analyzes facial symmetry + skin quality. Personalized ranking within age group. Drives organic sharing + referrals.</td>
+          <td><span class="x">&#10007;</span> No equivalent feature.</td>
+        </tr>
+        <tr>
+          <td>Future Aging Self</td>
+          <td class="win"><span class="check">&#10003;</span> Shows projected appearance 15-20 years out, with and without treatment. Emotional urgency driver.</td>
+          <td><span class="x">&#10007;</span> No equivalent feature.</td>
+        </tr>
+        <tr>
+          <td>Existing Patient Reactivation</td>
+          <td class="win"><span class="check">&#10003;</span> Send visualization links to patient database. Past patients explore new treatments they haven't considered.</td>
+          <td>Primarily top-of-funnel acquisition. No reactivation workflow.</td>
+        </tr>
+        <tr>
+          <td>Loyalty + Rewards Integration</td>
+          <td class="win"><span class="check">&#10003;</span> Plugs directly into RepeatMD loyalty flywheel: auto-enrollment, welcome credits, financing, memberships.</td>
+          <td><span class="x">&#10007;</span> No loyalty platform. Standalone lead gen tool only.</td>
+        </tr>
+        <tr>
+          <td>Ad Attribution</td>
+          <td class="win"><span class="check">&#10003;</span> Meta Pixel, Google Analytics, TikTok Pixel, Google Ads conversion tracking. Full-funnel attribution.</td>
+          <td>Google Ads integration only (3-click setup with no optimization controls).</td>
+        </tr>
+        <tr>
+          <td>CRM Integrations</td>
+          <td class="win">GoHighLevel, HubSpot, Salesforce, Aesthetic Record, Boulevard, Zenoti</td>
+          <td>HubSpot, GoHighLevel, Aesthetix CRM, Symplast, Klaviyo, Leadloop</td>
+        </tr>
+        <tr>
+          <td>Built-in CRM</td>
+          <td>Not needed. Integrates with practice's existing CRM.</td>
+          <td>Included (basic). No scoring, limited nurture until recent SMS add-on.</td>
+        </tr>
+        <tr>
+          <td>Medical Advisory Board</td>
+          <td class="win"><span class="check">&#10003;</span> 15 board-certified physicians incl. Dr. Paul Nassif (Botched). 3M+ combined social followers.</td>
+          <td><span class="x">&#10007;</span> No public advisory board. Claims "clinically accurate" with no published validation.</td>
+        </tr>
+        <tr>
+          <td>Development</td>
+          <td class="win">14-month build with AWS partnership. $20M+ in R&D across RepeatMD V3 platform.</td>
+          <td>In-house. $2.3M total funding. 15-person team in Israel.</td>
+        </tr>
+        <tr>
+          <td>Platform Ecosystem</td>
+          <td class="win">Part of RepeatMD: loyalty, rewards, memberships, financing, AI advisors, skincare drop-ship, ecommerce. Full growth engine.</td>
+          <td>Standalone simulator + basic CRM. No ecosystem. No retention tools.</td>
+        </tr>
+        <tr>
+          <td>Branding / UX</td>
+          <td class="win">Modern, polished consumer-grade UX. Branded app with 4.9-star rating (16K+ reviews).</td>
+          <td>Dated UX (per client feedback). White-label is basic logo upload + link.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- WHERE WE WIN -->
+  <div class="section">
+    <div class="section-label green">Where We Win</div>
+    <div class="card-grid">
+      <div class="card green-card">
+        <h3>Lead Quality Over Quantity</h3>
+        <ul>
+          <li>Ageless AI pre-qualifies every lead before they see a visualization. Demographics, concerns, goals, past experience, budget. By the time they hit the CRM, your staff knows exactly who to prioritize.</li>
+          <li>EntityMed captures name and email BEFORE the simulation. People give info just to play. No qualification. Leads are curiosity-driven, not intent-driven.</li>
+        </ul>
+      </div>
+      <div class="card green-card">
+        <h3>Lead Scoring + Intelligence</h3>
+        <ul>
+          <li>Every Ageless AI lead gets a 1-to-5 star score with income estimation, treatment interest, and engagement data. High-scoring leads get fast-tracked. Low-scoring leads are nurtured automatically.</li>
+          <li>EntityMed dumps all leads into the same bucket. Staff wastes hours sorting tire-kickers from real buyers.</li>
+        </ul>
+      </div>
+      <div class="card green-card">
+        <h3>Full Growth Engine, Not Just a Widget</h3>
+        <ul>
+          <li>Ageless AI is the front door to the entire RepeatMD ecosystem: loyalty, rewards, memberships, financing, AI treatment advisors, skincare drop-ship, 24/7 ecommerce.</li>
+          <li>EntityMed is an isolated lead gen tool. Once the lead comes in, the practice is on their own to convert and retain.</li>
+        </ul>
+      </div>
+      <div class="card green-card">
+        <h3>Patient Reactivation</h3>
+        <ul>
+          <li>Ageless AI isn't just for new patients. Send visualization links to your existing database. Past patients see themselves with treatments they've never tried. Drives upsell and reactivation without a single cold call.</li>
+          <li>EntityMed is acquisition-only. Zero tools for re-engaging existing patients or driving repeat visits.</li>
+        </ul>
+      </div>
+      <div class="card green-card">
+        <h3>Viral Mechanics Built In</h3>
+        <ul>
+          <li>The Beauty Score creates a natural sharing loop. Patients screenshot scores, challenge friends, share on social. It becomes a referral engine without asking for referrals.</li>
+          <li>The Future Aging Self creates emotional urgency. Seeing yourself in 15 years without treatment is a powerful motivator. EntityMed has neither feature.</li>
+        </ul>
+      </div>
+      <div class="card green-card">
+        <h3>Clinical Credibility</h3>
+        <ul>
+          <li>Built with a Medical Advisory Board of 15 board-certified physicians including Dr. Paul Nassif. 14 months of development with AWS.</li>
+          <li>EntityMed's own terms state they are "NOT A HEALTH CARE PROVIDER" and results are "for general informational purposes only." No published clinical studies. No public advisory board.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENTITYMED WEAKNESSES -->
+  <div class="section">
+    <div class="section-label red">EntityMed Weaknesses to Exploit</div>
+    <div class="card-grid">
+      <div class="card red-card">
+        <h3>Terrible Lead Quality</h3>
+        <ul>
+          <li>Leads are curiosity-driven, not purchase-intent. People give their email to play with a filter.</li>
+          <li>No budget qualification, no timeline, no purchase-readiness signals.</li>
+          <li>Their one case study: 120 leads in a weekend, but only ~$25K in 2 months. That means the vast majority never converted.</li>
+          <li>Practice staff burns hours chasing people who were never going to book.</li>
+        </ul>
+      </div>
+      <div class="card red-card">
+        <h3>Weak Social Proof</h3>
+        <ul>
+          <li>One case study (Allegro MedSpa) repeated on every page of their site.</li>
+          <li>Zero Facebook reviews. ~1,589 Instagram followers (following 2,740).</li>
+          <li>No G2, Capterra, or third-party review presence.</li>
+          <li>For a company claiming global adoption, the proof is paper thin.</li>
+        </ul>
+      </div>
+      <div class="card red-card">
+        <h3>Bad Branding / UX</h3>
+        <ul>
+          <li>Direct client feedback: a newly signed EntityMed user said he "hated their branding."</li>
+          <li>White-label is surface-level: logo upload and link. Not a truly branded experience.</li>
+          <li>Web-only. No native app. No push notifications. No way to re-engage leads who bounced.</li>
+        </ul>
+      </div>
+      <div class="card red-card">
+        <h3>Data Privacy Risk</h3>
+        <ul>
+          <li>Patient facial photos uploaded to cloud (Google Firebase). Shared with third-party business partners per their privacy policy.</li>
+          <li>Competitor Arbrea publicly attacks this: their tool runs locally, nothing uploaded unless explicitly shared.</li>
+          <li>For HIPAA-conscious practices, this is a liability conversation.</li>
+        </ul>
+      </div>
+      <div class="card red-card">
+        <h3>Small Team, Limited Support</h3>
+        <ul>
+          <li>15 employees total, headquartered in Israel. $2.3M in funding.</li>
+          <li>Promise a "dedicated success team for first 3 months." After that? Unknown.</li>
+          <li>Compare to RepeatMD: 4,000+ practices, $50M raised, $3B+ in revenue generated, US-based.</li>
+        </ul>
+      </div>
+      <div class="card red-card">
+        <h3>Google Ads "3-Click" Trap</h3>
+        <ul>
+          <li>They sell a 3-click Google Ads setup as a feature. In reality: zero audience refinement, no negative keywords, no geo-targeting nuance.</li>
+          <li>This burns ad budget driving the wrong traffic to the simulator, which compounds the lead quality problem.</li>
+          <li>Ageless AI supports Meta Pixel, Google Analytics, TikTok Pixel, and Google Ads conversion tracking for real attribution.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- FIELD INTEL -->
+  <div class="section">
+    <div class="section-label yellow">Field Intelligence</div>
+    <div class="quote-block">
+      <div class="source">Client Feedback (Newly Signed EntityMed User)</div>
+      <div class="text">"He hated their branding. Really nothing with leads. The owner of admin here is key from scoring to enrichment. Doesn't sound like EntityMed provided much of those insights. Our overall UX is much better too."</div>
+    </div>
+    <div class="quote-block">
+      <div class="source">Competitor Critique (Arbrea Labs, Public Blog)</div>
+      <div class="text">"EntityMed competes only with Lindapp, which is our marketing booster app. It doesn't stand a chance against Arbrea Suite. And it's only used for facial treatments. Therefore costs go up if you choose EntityMed, because you don't have a software simulation for the breast. And even for the face, it is not as complete as Arbrea Suite."</div>
+    </div>
+    <div class="quote-block">
+      <div class="source">EntityMed's Own Terms of Use</div>
+      <div class="text">"ENTITYMED IS NOT A HEALTH CARE PROVIDER AND THE SERVICES ARE PROVIDED FOR GENERAL INFORMATIONAL AND EDUCATIONAL KNOWLEDGE AND DOES NOT PROVIDE OR CONSTITUTE AS PROFESSIONAL OR MEDICAL ADVICE, DIAGNOSIS, TREATMENT, CONSULTATION OR HEALTHCARE SERVICE IN ANY WAY."</div>
+    </div>
+  </div>
+
+  <!-- OBJECTION HANDLING -->
+  <div class="section">
+    <div class="section-label orange">Objection Handling</div>
+
+    <div class="objection">
+      <div class="q">"We're already using EntityMed."</div>
+      <div class="a">Got it. How's the lead quality been? What we hear from practices that switched is that EntityMed generates volume, but the leads aren't scored or enriched. Your team ends up spending hours chasing people who just wanted to play with a filter. Ageless AI scores every lead 1-to-5 stars with income estimation and treatment intent before it ever hits your CRM. Your staff knows exactly who to call first. Plus, EntityMed is just a simulator. Ageless AI plugs into the full RepeatMD growth engine: loyalty, rewards, memberships, financing, AI advisors. It's not a widget. It's a patient acquisition and retention platform.</div>
+    </div>
+
+    <div class="objection">
+      <div class="q">"EntityMed is cheaper."</div>
+      <div class="a">EntityMed starts at $499/month for a simulator and a basic CRM. But what's the cost of bad leads? If your front desk spends 20 hours a month chasing unqualified leads at $25/hour, that's $500 in wasted labor on top of the subscription. Ageless AI pre-qualifies and scores every lead, so your team only spends time on patients who are ready to buy. And you're not just getting a simulator. You're getting the full RepeatMD ecosystem. The ROI conversation is completely different.</div>
+    </div>
+
+    <div class="objection">
+      <div class="q">"EntityMed got us 120 leads in one weekend."</div>
+      <div class="a">That's their headline case study, and it's the only one they have. But how many of those 120 actually booked? They reported $25K in revenue over two months. At $500-$1,000 per treatment, that's 25-50 conversions max. What happened to the other 70-95 "leads"? With Ageless AI, every lead comes in with treatment goals, budget signals, and a quality score. You don't need 120 leads if 30 of them are pre-qualified and ready to book.</div>
+    </div>
+
+    <div class="objection">
+      <div class="q">"We just need a simulator, not a whole platform."</div>
+      <div class="a">I get that. But here's the gap: a simulator generates interest. Then what? EntityMed hands you a list of names and says "good luck." There's no scoring, no enrichment, no automated nurture, no loyalty loop. Your staff becomes the entire conversion engine. Ageless AI handles the full journey: qualification, scoring, nurture, and then feeds those patients into RepeatMD's loyalty and rewards system so they keep coming back. The simulator is the entry point, not the product.</div>
+    </div>
+
+    <div class="objection">
+      <div class="q">"EntityMed has a built-in CRM."</div>
+      <div class="a">They do, and it's basic. They just added SMS nurturing and pitched it as saving clinics $900/month, which tells you the CRM didn't even have texting until recently. If you're already on GoHighLevel, HubSpot, or Aesthetic Record, their CRM is redundant and you're paying for something you don't need. Ageless AI integrates with all the major CRMs you're already using. No duplicate systems, no data silos.</div>
+    </div>
+
+    <div class="objection">
+      <div class="q">"What about patient data privacy?"</div>
+      <div class="a">EntityMed uploads patient facial photos to cloud servers (Google Firebase) and their privacy policy allows sharing with third-party business partners. Ageless AI was built with AWS and RepeatMD's existing HIPAA-conscious infrastructure. For practices that care about patient data security, this is a meaningful difference. Worth asking EntityMed exactly where patient photos are stored and who has access.</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- CLOSING NARRATIVE -->
+  <div class="section">
+    <div class="killshot">
+      <h3>The One-Line Close</h3>
+      <p>EntityMed gives you leads. Ageless AI gives you patients. They built a toy that captures emails. We built an acquisition engine that scores, qualifies, nurtures, and converts, then feeds those patients into a loyalty platform that keeps them coming back for life. That's not a feature comparison. That's a category difference.</p>
+    </div>
+  </div>
+
+  <!-- BY THE NUMBERS -->
+  <div class="section">
+    <div class="section-label blue">RepeatMD vs EntityMed: By the Numbers</div>
+    <div class="snapshot-grid">
+      <div class="snapshot-item">
+        <div class="label">Practices Served</div>
+        <div class="value" style="color: var(--green);">RepeatMD: 4,000+ &nbsp;|&nbsp; <span style="color: var(--red);">EntityMed: Unknown</span></div>
+      </div>
+      <div class="snapshot-item">
+        <div class="label">Funding Raised</div>
+        <div class="value" style="color: var(--green);">RepeatMD: $50M &nbsp;|&nbsp; <span style="color: var(--red);">EntityMed: $2.3M</span></div>
+      </div>
+      <div class="snapshot-item">
+        <div class="label">Revenue Generated for Clients</div>
+        <div class="value" style="color: var(--green);">RepeatMD: $3B+ &nbsp;|&nbsp; <span style="color: var(--red);">EntityMed: "$25K in 2 months" (one case study)</span></div>
+      </div>
+      <div class="snapshot-item">
+        <div class="label">App Store Rating</div>
+        <div class="value" style="color: var(--green);">RepeatMD: 4.9 stars (16K+ ratings) &nbsp;|&nbsp; <span style="color: var(--red);">EntityMed: No app</span></div>
+      </div>
+      <div class="snapshot-item">
+        <div class="label">Medical Advisory Board</div>
+        <div class="value" style="color: var(--green);">RepeatMD: 15 physicians incl. Dr. Paul Nassif &nbsp;|&nbsp; <span style="color: var(--red);">EntityMed: None public</span></div>
+      </div>
+      <div class="snapshot-item">
+        <div class="label">Instagram</div>
+        <div class="value" style="color: var(--green);">RepeatMD: 22K followers &nbsp;|&nbsp; <span style="color: var(--red);">EntityMed: 1,589 followers</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
